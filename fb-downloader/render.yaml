@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: fb-downloader-api
+    runtime: python
+    rootDir: fb-downloader/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free
