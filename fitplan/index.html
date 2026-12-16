@@ -21,6 +21,44 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 .model-stage{position:relative;min-height:300px;border:1px solid #29465d;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#1b4560 0,#102333 48%,#09131d 100%);perspective:900px;display:flex;align-items:center;justify-content:center}.model-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,#7bd5ff12 50%,transparent 65%);animation:shine 5s linear infinite}.model-stage svg{width:min(100%,430px);height:270px;filter:drop-shadow(0 15px 15px #0008);transform:rotateY(-12deg) rotateX(4deg);transform-style:preserve-3d}.model-label{position:absolute;top:12px;left:14px;color:#9be15d;font-size:10px;letter-spacing:2px}.floor-shadow{position:absolute;bottom:30px;width:230px;height:28px;border-radius:50%;background:#0008;filter:blur(10px)}.motion-caption{position:absolute;bottom:10px;right:12px;left:12px;text-align:center;font-size:12px;color:#d8f3ff;background:#08131dcc;padding:7px;border-radius:9px}#bodyGroup{transform-origin:210px 150px;animation:bodyMove 2.4s ease-in-out infinite}#equipment{transform-origin:210px 140px;animation:gearMove 2.4s ease-in-out infinite}#modelStage[data-move="squat"] #bodyGroup{animation:squatMove 2.4s ease-in-out infinite}#modelStage[data-move="row"] #bodyGroup{animation:rowMove 2.4s ease-in-out infinite}#modelStage[data-move="curl"] #bodyGroup{animation:curlMove 2.4s ease-in-out infinite}#modelStage[data-move="pulldown"] #equipment{animation:pullMove 2.4s ease-in-out infinite}#modelStage[data-move="plank"] #bodyGroup{animation:plankMove 2.4s ease-in-out infinite}#modelStage[data-move="raise"] #bodyGroup{animation:raiseMove 2.4s ease-in-out infinite}
 @keyframes shine{to{transform:translateX(-100%)}}@keyframes bodyMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes gearMove{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}@keyframes squatMove{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(28px) scaleY(.88)}}@keyframes rowMove{0%,100%{transform:translateX(0) rotateY(0)}50%{transform:translateX(-14px) rotateY(-8deg)}}@keyframes curlMove{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg) translateY(-5px)}}@keyframes pullMove{0%,100%{transform:translateY(0)}50%{transform:translateY(30px)}}@keyframes plankMove{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(3deg) translateY(5px)}}@keyframes raiseMove{0%,100%{transform:rotate(0)}50%{transform:rotate(12deg)}}.photo-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.photo-grid img{width:105px;height:125px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.small-btn{padding:5px 8px;font-size:11px}
 
+
+/* Visual upgrade + motion */
+:root{--blue:#35c7ff;--green:#a7f36a;--panel:#101b27;--line:#294052}
+body{background:radial-gradient(ellipse at 12% 18%,#0b3144 0,transparent 32%),radial-gradient(ellipse at 92% 42%,#17351f55 0,transparent 28%),#070c12;background-attachment:fixed;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:340px;height:340px;border-radius:50%;filter:blur(85px);opacity:.13;pointer-events:none;animation:ambientFloat 14s ease-in-out infinite alternate}
+body:before{background:#20baff;top:10%;right:-170px}body:after{background:#8fe34d;bottom:0;left:-190px;animation-delay:-7s}
+header{padding-top:36px}.brand{display:inline-flex;align-items:center;gap:9px}.brand:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:pulseDot 1.8s infinite}
+.hero h1{background:linear-gradient(100deg,#f4fbff 15%,#8bdcff 55%,#b4f47c);background-clip:text;-webkit-background-clip:text;color:transparent;letter-spacing:-1px}
+.tag{box-shadow:0 0 28px #29b6f622;backdrop-filter:blur(10px)}
+nav{position:sticky;top:0;z-index:20;background:#080e15c9;backdrop-filter:blur(18px);border-bottom:1px solid #26374766}
+nav button,.btn{transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+nav button:hover,.btn:hover{transform:translateY(-2px);border-color:#48caff;box-shadow:0 8px 24px #1cb9f522}
+nav button.active,.btn.primary{box-shadow:0 5px 22px #29b6f644}
+.card{position:relative;overflow:hidden;box-shadow:0 12px 35px #0002;backdrop-filter:blur(9px);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#7bdcff88,transparent);opacity:.55}
+.card:hover{transform:translateY(-4px);border-color:#3d7899;box-shadow:0 18px 42px #0005,0 0 24px #29b6f610}
+.metric{text-shadow:0 0 24px #9be15d33;letter-spacing:-1px}
+.progress{height:10px;background:#1c2c3a}.progress i{background-size:200% 100%;animation:progressGlow 3s linear infinite}
+input,select{transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus{box-shadow:0 0 0 3px #29b6f622;background:#0d1a26}
+table tr{transition:background .18s}table tr:not(:first-child):hover{background:#1b304022}
+.pill{box-shadow:inset 0 0 0 1px #9be15d22}
+.section.active{animation:sectionIn .45s ease both}
+.section .card{animation:cardRise .55s both;animation-delay:calc(var(--order,0)*65ms)}
+.model-stage{box-shadow:inset 0 0 45px #1e9bd522,0 12px 35px #0003}
+.model-stage svg{animation:modelFloat 4s ease-in-out infinite}
+.model-label{letter-spacing:2.5px;text-shadow:0 0 12px #9be15d66}
+.motion-caption{backdrop-filter:blur(12px);border:1px solid #7bdcff22}
+.photo-grid img{transition:transform .25s,box-shadow .25s}.photo-grid img:hover{transform:scale(1.06) rotate(-1deg);box-shadow:0 8px 25px #0008}
+button:active{transform:scale(.97)}
+@keyframes ambientFloat{from{transform:translate3d(0,-20px,0) scale(.9)}to{transform:translate3d(30px,35px,0) scale(1.15)}}
+@keyframes pulseDot{50%{box-shadow:0 0 3px var(--green),0 0 18px var(--green)}}
+@keyframes progressGlow{to{background-position:200% 0}}
+@keyframes sectionIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modelFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 @media(max-width:700px){.span3,.span4,.span6,.span8{grid-column:span 12}.formgrid{grid-template-columns:1fr}.hero h1{font-size:32px}.card{padding:15px}th,td{font-size:12px;padding:9px 5px}}
 </style>
 </head>
@@ -98,7 +136,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <script>
 const $=id=>document.getElementById(id);
 const tabs=[...document.querySelectorAll('nav button')];
-tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab))}));
+function animateCards(section){[...section.querySelectorAll('.card')].forEach((c,i)=>{c.style.setProperty('--order',i);c.style.animation='none';void c.offsetWidth;c.style.animation=''})}\ntabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));animateCards($(b.dataset.tab))}));
 const defaults={weight:76,height:175,age:22,days:3,activity:1.5,goal:0};
 function load(){let d={...defaults,...JSON.parse(localStorage.getItem('fitplan-profile')||'{}')};Object.keys(d).forEach(k=>{if($(k))$(k).value=d[k]});calc()}
 function calc(){let w=+$('weight').value||76,h=+$('height').value||175,a=+$('age').value||22,act=+$('activity').value||1.5,goal=+$('goal').value||0;let bmr=10*w+6.25*h-5*a+5;let cal=Math.round((bmr*act+goal)/50)*50;let p=Math.round(w*1.8),f=Math.round(w*.9),c=Math.max(0,Math.round((cal-p*4-f*9)/4));$('resultCal').textContent=cal.toLocaleString('ar-EG');$('resultP').textContent=p+' جم';$('resultF').textContent=f+' جم';$('resultC').textContent=c+' جم';$('mCalories').textContent=cal.toLocaleString('ar-EG');$('mProtein').textContent=p+' جم';$('mWeight').textContent=w+' كجم';$('mDays').textContent=$('days').value;return {cal,p,f,c}}
