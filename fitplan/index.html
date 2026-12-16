@@ -229,7 +229,11 @@ document.querySelectorAll('#humanModel [data-muscle]').forEach(el=>el.addEventLi
  $('anatomyKey').textContent='المجموعة العضلية: '+(muscleNames[key]||key);
 }));
 
-function showExercise(){let d=exerciseInfo[$('exerciseSelect').value];$('exerciseTitle').textContent=d.title;$('muscles').textContent='العضلات: '+d.muscles;$('motionCaption').textContent=d.caption;$('steps').innerHTML=d.steps.map(x=>'<li>'+x+'</li>').join('');$('mistakes').innerHTML=d.mistakes.map(x=>'<li>'+x+'</li>').join('');$('dose').textContent='المجموعات المقترحة: '+d.dose;$('modelStage').dataset.move=d.move;$('modelStage').style.animation='none';void $('modelStage').offsetWidth;$('modelStage').style.animation=''}
+function showExercise(){let d=exerciseInfo[$('exerciseSelect').value];$('exerciseTitle').textContent=d.title;$('muscles').textContent='العضلات: '+d.muscles;$('motionCaption').textContent=d.caption;$('steps').innerHTML=d.steps.map(x=>'<li>'+x+'</li>').join('');$('mistakes').innerHTML=d.mistakes.map(x=>'<li>'+x+'</li>').join('');$('dose').textContent='المجموعات المقترحة: '+d.dose;$('modelStage').dataset.move=d.move;
+ const targetMap={press:['chest','shoulders','arms'],squat:['quads','glutes'],row:['back','arms'],curl:['arms'],pulldown:['back','arms'],plank:['abs','shoulders'],raise:['shoulders']};
+ const targets=targetMap[$('exerciseSelect').value]||[];
+ document.querySelectorAll('#humanModel [data-muscle]').forEach(el=>el.classList.toggle('active',targets.includes(el.dataset.muscle)));
+ $('anatomyKey').textContent='العضلات المستهدفة: '+targets.map(k=>muscleNames[k]).join('، ');$('modelStage').style.animation='none';void $('modelStage').offsetWidth;$('modelStage').style.animation=''}
 $('exerciseSelect').addEventListener('change',showExercise);$('replayMotion').onclick=()=>{let g=$('bodyGroup'),e=$('equipment');g.style.animation='none';e.style.animation='none';void g.offsetWidth;g.style.animation='';e.style.animation='';$('motionState').textContent='تمت إعادة الحركة'};showExercise();
 function readStore(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
 function renderLogs(){let a=readStore('fitplan-logs');$('logsTable').innerHTML=a.length?'<table><tr><th>التاريخ</th><th>التمرين</th><th>الوزن</th><th>التكرارات</th><th>المجموعات</th></tr>'+a.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${x.exercise}</td><td>${x.weight||'—'} كجم</td><td>${x.reps}</td><td>${x.sets}</td></tr>`).join('')+'</table>':'لسه مفيش سجلات. ابدأ بتسجيل أول تمرين.'}
