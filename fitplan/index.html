@@ -136,7 +136,8 @@ button:active{transform:scale(.97)}
 <script>
 const $=id=>document.getElementById(id);
 const tabs=[...document.querySelectorAll('nav button')];
-function animateCards(section){[...section.querySelectorAll('.card')].forEach((c,i)=>{c.style.setProperty('--order',i);c.style.animation='none';void c.offsetWidth;c.style.animation=''})}\ntabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));animateCards($(b.dataset.tab))}));
+function animateCards(section){[...section.querySelectorAll('.card')].forEach((c,i)=>{c.style.setProperty('--order',i);c.style.animation='none';void c.offsetWidth;c.style.animation=''})}
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===b.dataset.tab));animateCards($(b.dataset.tab))}));
 const defaults={weight:76,height:175,age:22,days:3,activity:1.5,goal:0};
 function load(){let d={...defaults,...JSON.parse(localStorage.getItem('fitplan-profile')||'{}')};Object.keys(d).forEach(k=>{if($(k))$(k).value=d[k]});calc()}
 function calc(){let w=+$('weight').value||76,h=+$('height').value||175,a=+$('age').value||22,act=+$('activity').value||1.5,goal=+$('goal').value||0;let bmr=10*w+6.25*h-5*a+5;let cal=Math.round((bmr*act+goal)/50)*50;let p=Math.round(w*1.8),f=Math.round(w*.9),c=Math.max(0,Math.round((cal-p*4-f*9)/4));$('resultCal').textContent=cal.toLocaleString('ar-EG');$('resultP').textContent=p+' جم';$('resultF').textContent=f+' جم';$('resultC').textContent=c+' جم';$('mCalories').textContent=cal.toLocaleString('ar-EG');$('mProtein').textContent=p+' جم';$('mWeight').textContent=w+' كجم';$('mDays').textContent=$('days').value;return {cal,p,f,c}}
