@@ -60,6 +60,18 @@ button:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 @media(max-width:700px){.span3,.span4,.span6,.span8{grid-column:span 12}.formgrid{grid-template-columns:1fr}.hero h1{font-size:32px}.card{padding:15px}th,td{font-size:12px;padding:9px 5px}}
+
+/* Interactive anatomical atlas */
+.model-stage{min-height:390px;background:radial-gradient(ellipse at 50% 54%,#27495a 0,#142735 48%,#08131d 100%)}
+.model-stage svg{height:365px;width:min(100%,440px);transform:none;filter:drop-shadow(0 18px 22px #0009)}
+#humanModel .anatomy-view{transform-origin:210px 180px;animation:anatomyBreath 5s ease-in-out infinite}
+#humanModel .muscle-map path{cursor:pointer;transition:fill .2s,filter .2s,opacity .2s;opacity:.88}
+#humanModel .muscle-map path:hover,#humanModel .muscle-map path.active{fill:url(#muscleHi);filter:drop-shadow(0 0 7px #ff9a4d);opacity:1}
+.anatomy-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 6px}
+.anatomy-legend{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.anatomy-legend i{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#fff09b,#d93645);display:inline-block}
+.anatomy-key{font-size:13px;color:#d8eaf4;background:#0c1a26;border:1px solid var(--line);padding:10px 12px;border-radius:10px}
+@keyframes anatomyBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.008)}}
 </style>
 </head>
 <body>
@@ -105,7 +117,53 @@ button:active{transform:scale(.97)}
  <div class="grid">
   <div class="card span12"><div class="eyebrow">EXERCISE LAB</div><h2>شرح الحركة بنموذج ثلاثي الأبعاد مبسّط</h2><p class="muted">اختار التمرين لمشاهدة حركة توضيحية متحركة، العضلات المستهدفة، وخطوات الأداء. النموذج تعليمي مبسّط وليس بديلًا عن مشاهدة الأداء الصحيح مع مدرب.</p></div>
   <div class="card span4"><label>اختار التمرين</label><select id="exerciseSelect"><option value="press">Chest Press – ضغط الصدر</option><option value="squat">Goblet Squat – سكوات</option><option value="row">Seated Row – سحب أرضي</option><option value="curl">Dumbbell Curl – بايسبس</option><option value="pulldown">Lat Pulldown – سحب عالي</option><option value="plank">Plank – بلانك</option><option value="raise">Lateral Raise – رفرفة جانبي</option></select><div class="note" id="muscles">العضلات: الصدر، الترايسبس، والكتف الأمامي.</div></div>
-  <div class="card span8"><div class="model-stage" id="modelStage"><div class="model-label">3D MOTION PREVIEW</div><div class="floor-shadow"></div><svg id="humanModel" viewBox="0 0 420 280" role="img" aria-label="نموذج توضيحي متحرك لأداء التمرين"><defs><linearGradient id="skin" x1="0" x2="1"><stop stop-color="#b5e6ff"/><stop offset=".5" stop-color="#42b8f5"/><stop offset="1" stop-color="#12649a"/></linearGradient><linearGradient id="shirt" x1="0" x2="1"><stop stop-color="#b7f36b"/><stop offset="1" stop-color="#4d9c37"/></linearGradient></defs><ellipse cx="210" cy="250" rx="92" ry="13" fill="#071018" opacity=".8"/><g id="bodyGroup"><circle cx="210" cy="53" r="22" fill="url(#skin)" stroke="#d6f2ff" stroke-width="2"/><path d="M185 82 Q210 70 235 82 L247 151 Q210 170 173 151Z" fill="url(#shirt)" stroke="#d5ffb0" stroke-width="2"/><path d="M181 145 L239 145 L235 197 L215 197 L210 166 L205 197 L185 197Z" fill="#183c56" stroke="#69c5f2" stroke-width="2"/><path d="M184 91 L151 139 L160 146 L193 116" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/><path d="M236 91 L269 139 L260 146 L227 116" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/><path d="M193 194 L181 235 L174 240" fill="none" stroke="url(#skin)" stroke-width="18" stroke-linecap="round"/><path d="M226 194 L239 235 L246 240" fill="none" stroke="url(#skin)" stroke-width="18" stroke-linecap="round"/><path d="M164 244 L184 244 M236 244 L256 244" stroke="#d6f2ff" stroke-width="10" stroke-linecap="round"/></g><g id="equipment"><path d="M132 140 H288" stroke="#d4e5f1" stroke-width="8" stroke-linecap="round"/><rect x="120" y="127" width="12" height="26" rx="3" fill="#29b6f6"/><rect x="288" y="127" width="12" height="26" rx="3" fill="#29b6f6"/></g></svg><div class="motion-caption" id="motionCaption">ادفع المقبض للأمام بتحكم ثم ارجع ببطء.</div></div><div class="actions"><button class="btn primary" id="replayMotion">إعادة الحركة</button><span class="muted" id="motionState">الحركة التوضيحية تعمل تلقائيًا</span></div></div>
+  <div class="card span8"><div class="model-stage" id="modelStage"><div class="model-label">3D MOTION PREVIEW</div><div class="floor-shadow"></div><svg id="humanModel" viewBox="0 0 420 360" role="img" aria-label="خريطة تشريحية تفاعلية للعضلات الأمامية والخلفية">
+<defs>
+ <linearGradient id="skin3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c5a2"/><stop offset=".42" stop-color="#c98768"/><stop offset="1" stop-color="#754637"/></linearGradient>
+ <linearGradient id="muscle3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9a86"/><stop offset=".5" stop-color="#d94c55"/><stop offset="1" stop-color="#7d243b"/></linearGradient>
+ <linearGradient id="muscleHi" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff09b"/><stop offset=".5" stop-color="#ff8b38"/><stop offset="1" stop-color="#d93645"/></linearGradient>
+ <linearGradient id="bone3" x1="0" x2="1"><stop stop-color="#f4e5c9"/><stop offset="1" stop-color="#bba88c"/></linearGradient>
+ <filter id="shadow3"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="210" cy="338" rx="105" ry="12" fill="#000" opacity=".42" filter="url(#shadow3)"/>
+<g id="anatomyFront" class="anatomy-view">
+ <!-- silhouette -->
+ <g fill="url(#skin3)" stroke="#f6c8a8" stroke-width="1.2">
+  <path d="M193 38 Q210 25 227 38 L231 65 Q249 68 266 82 L286 123 269 139 250 112 245 165 238 205 182 205 175 165 170 112 151 139 134 123 154 82 Q171 68 189 65Z"/>
+  <path d="M182 198 Q210 211 238 198 L246 256 231 319 209 319 203 258 195 319 173 319 159 256Z"/>
+  <path d="M154 82 Q139 89 134 123 L119 190 Q117 204 128 207 Q139 207 143 192 L163 132Z"/>
+  <path d="M266 82 Q281 89 286 123 L301 190 Q303 204 292 207 Q281 207 277 192 L257 132Z"/>
+  <path d="M173 315 Q166 326 158 334 L192 338 199 328 195 315Z M231 315 Q238 326 246 334 L212 338 205 328 209 315Z"/>
+ </g>
+ <!-- muscle groups -->
+ <g class="muscle-map" stroke="#682d39" stroke-width="1.1">
+  <path data-muscle="chest" d="M177 91 Q190 77 207 91 L207 122 Q187 129 173 111Z M213 91 Q230 77 243 91 L247 111 Q233 129 213 122Z" fill="url(#muscle3)"/>
+  <path data-muscle="shoulders" d="M158 82 Q174 70 187 83 L180 108 164 111 150 98Z M233 83 Q246 70 262 82 L270 98 256 111 240 108Z" fill="url(#muscle3)"/>
+  <path data-muscle="abs" d="M194 127 Q210 122 226 127 L225 188 Q210 195 195 188Z" fill="url(#muscle3)"/>
+  <path data-muscle="arms" d="M151 111 L165 113 151 174 139 181 137 164Z M255 113 L269 111 283 164 281 181 269 174Z" fill="url(#muscle3)"/>
+  <path data-muscle="quads" d="M177 207 Q192 202 205 211 L197 281 181 298 168 258Z M215 211 Q228 202 243 207 L252 258 239 298 223 281Z" fill="url(#muscle3)"/>
+  <path data-muscle="calves" d="M176 282 L195 282 190 318 174 322 165 309Z M225 282 L244 282 255 309 246 322 230 318Z" fill="url(#muscle3)"/>
+ </g>
+ <g fill="none" stroke="#f4d8b8" opacity=".6" stroke-width="1.4"><path d="M210 82V194 M180 136H240 M181 158H239 M184 178H236 M181 221H239 M181 245H239"/></g>
+</g>
+<g id="anatomyBack" class="anatomy-view" style="display:none">
+ <g fill="url(#skin3)" stroke="#f6c8a8" stroke-width="1.2">
+  <path d="M193 38 Q210 25 227 38 L231 65 Q249 68 266 82 L286 123 269 139 250 112 245 165 238 205 182 205 175 165 170 112 151 139 134 123 154 82 Q171 68 189 65Z"/>
+  <path d="M182 198 Q210 211 238 198 L246 256 231 319 209 319 203 258 195 319 173 319 159 256Z"/>
+  <path d="M154 82 Q139 89 134 123 L119 190 Q117 204 128 207 Q139 207 143 192 L163 132Z M266 82 Q281 89 286 123 L301 190 Q303 204 292 207 Q281 207 277 192 L257 132Z"/>
+  <path d="M173 315 Q166 326 158 334 L192 338 199 328 195 315Z M231 315 Q238 326 246 334 L212 338 205 328 209 315Z"/>
+ </g>
+ <g class="muscle-map" stroke="#682d39" stroke-width="1.1">
+  <path data-muscle="back" d="M180 83 Q210 69 240 83 L251 132 228 169 210 151 192 169 169 132Z" fill="url(#muscle3)"/>
+  <path data-muscle="shoulders" d="M158 82 Q174 70 187 83 L180 108 164 111 150 98Z M233 83 Q246 70 262 82 L270 98 256 111 240 108Z" fill="url(#muscle3)"/>
+  <path data-muscle="arms" d="M151 111 L165 113 151 174 139 181 137 164Z M255 113 L269 111 283 164 281 181 269 174Z" fill="url(#muscle3)"/>
+  <path data-muscle="glutes" d="M180 171 Q194 162 209 176 L207 208 Q188 215 176 198Z M211 176 Q226 162 240 171 L244 198 Q232 215 213 208Z" fill="url(#muscle3)"/>
+  <path data-muscle="hamstrings" d="M177 207 Q192 202 205 211 L197 281 181 298 168 258Z M215 211 Q228 202 243 207 L252 258 239 298 223 281Z" fill="url(#muscle3)"/>
+  <path data-muscle="calves" d="M176 282 L195 282 190 318 174 322 165 309Z M225 282 L244 282 255 309 246 322 230 318Z" fill="url(#muscle3)"/>
+ </g>
+ <path d="M210 79V200" stroke="#f4d8b8" stroke-width="3" opacity=".6"/>
+</g>
+</svg><div class="motion-caption" id="motionCaption">ادفع المقبض للأمام بتحكم ثم ارجع ببطء.</div></div><div class="anatomy-controls"><button type="button" class="btn primary small-btn" id="frontView">المنظر الأمامي</button><button type="button" class="btn small-btn" id="backView">المنظر الخلفي</button><span class="anatomy-legend"><i></i> العضلات المستهدفة</span></div><div class="anatomy-key" id="anatomyKey">اضغط على العضلات المظللة لعرض اسم المجموعة العضلية.</div><div class="actions"><button class="btn primary" id="replayMotion">إعادة الحركة</button><span class="muted" id="motionState">الحركة التوضيحية تعمل تلقائيًا</span></div></div>
   <div class="card span12"><h3 id="exerciseTitle">Chest Press – ضغط الصدر</h3><div class="grid"><div class="span6"><div class="eyebrow">طريقة الأداء</div><ol id="steps"><li>اضبط المقعد بحيث تكون المقابض بمستوى منتصف الصدر.</li><li>ثبّت ظهرك وقدميك، واسحب لوحي الكتف للخلف.</li><li>ادفع للأمام دون قفل المرفقين بعنف.</li><li>ارجع ببطء حتى تشعر بتمدد مريح في الصدر.</li></ol></div><div class="span6"><div class="eyebrow">أخطاء تجنبها</div><ul id="mistakes"><li>رفع الكتفين ناحية الأذنين.</li><li>تقويس أسفل الظهر أو استخدام وزن أكبر من قدرتك.</li><li>ترك الوزن يرجع بسرعة دون تحكم.</li></ul><div class="note" id="dose">المجموعات المقترحة: 3 × 8–12 تكرار.</div></div></div></div>
  </div>
 </section>
@@ -156,6 +214,21 @@ const exerciseInfo={
  plank:{title:'Plank – بلانك',move:'plank',muscles:'عضلات البطن العميقة والجذع والكتف.',caption:'حافظ على خط مستقيم من الرأس حتى الكعب.',steps:['ضع الساعدين على الأرض والكوع أسفل الكتف.','مد الرجلين للخلف واستند على مشط القدم.','شد البطن والمؤخرة وحافظ على التنفس.','توقف عندما يبدأ الحوض بالهبوط أو يرتفع كثيرًا.'],mistakes:['هبوط أسفل الظهر.','رفع المؤخرة عاليًا.','حبس النفس.'],dose:'3 مجموعات × 20–40 ثانية.'},
  raise:{title:'Lateral Raise – رفرفة جانبي',move:'raise',muscles:'الكتف الجانبي.',caption:'ارفع الدمبل للجانبين حتى مستوى الكتف تقريبًا.',steps:['قف والدمبل بجانبك مع ثني بسيط للكوع.','ارفع الذراعين للجانبين بتحكم.','توقف قرب مستوى الكتف.','انزل ببطء دون رمي الوزن.'],mistakes:['هز الجسم واستخدام الزخم.','رفع الكتف ناحية الأذن.','اختيار وزن ثقيل جدًا.'],dose:'2 مجموعات × 12–15 تكرار.'}
 };
+
+const muscleNames={chest:'الصدر',shoulders:'الكتف',abs:'عضلات البطن',arms:'الذراعان',quads:'الفخذ الأمامي',calves:'السمانة',back:'عضلات الظهر',glutes:'المؤخرة',hamstrings:'الفخذ الخلفي'};
+function setAnatomyView(view){
+ $('anatomyFront').style.display=view==='front'?'':'none';
+ $('anatomyBack').style.display=view==='back'?'':'none';
+ $('frontView').classList.toggle('primary',view==='front');
+ $('backView').classList.toggle('primary',view==='back');
+}
+$('frontView').onclick=()=>setAnatomyView('front');
+$('backView').onclick=()=>setAnatomyView('back');
+document.querySelectorAll('#humanModel [data-muscle]').forEach(el=>el.addEventListener('click',()=>{
+ const key=el.dataset.muscle;
+ $('anatomyKey').textContent='المجموعة العضلية: '+(muscleNames[key]||key);
+}));
+
 function showExercise(){let d=exerciseInfo[$('exerciseSelect').value];$('exerciseTitle').textContent=d.title;$('muscles').textContent='العضلات: '+d.muscles;$('motionCaption').textContent=d.caption;$('steps').innerHTML=d.steps.map(x=>'<li>'+x+'</li>').join('');$('mistakes').innerHTML=d.mistakes.map(x=>'<li>'+x+'</li>').join('');$('dose').textContent='المجموعات المقترحة: '+d.dose;$('modelStage').dataset.move=d.move;$('modelStage').style.animation='none';void $('modelStage').offsetWidth;$('modelStage').style.animation=''}
 $('exerciseSelect').addEventListener('change',showExercise);$('replayMotion').onclick=()=>{let g=$('bodyGroup'),e=$('equipment');g.style.animation='none';e.style.animation='none';void g.offsetWidth;g.style.animation='';e.style.animation='';$('motionState').textContent='تمت إعادة الحركة'};showExercise();
 function readStore(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return []}}
